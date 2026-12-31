@@ -179,7 +179,6 @@
       </div>
 
       <div class="relative w-full h-72 sm:h-[440px] rounded-2xl overflow-hidden select-none border border-slate-300" id="ba-container">
-        <!-- AFTER IMAGE (Full Background) -->
         <img
           id="ba-after-img"
           src="https://lh3.googleusercontent.com/p/AF1QipN2gsLwR39Remc1aJwAy65Qgy4e5reZwDbhlbEB"
@@ -188,7 +187,6 @@
         />
         <span class="absolute top-4 right-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">AFTER</span>
 
-        <!-- BEFORE IMAGE (Clipped Overlay) -->
         <div id="ba-before-wrapper" class="absolute inset-0 overflow-hidden" style="width: 50%;">
           <img
             id="ba-before-img"
@@ -199,7 +197,6 @@
           <span class="absolute top-4 left-4 bg-slate-900/90 text-white text-xs font-bold px-3 py-1 rounded-full shadow">BEFORE</span>
         </div>
 
-        <!-- Divider Handle -->
         <div id="ba-handle" class="absolute top-0 bottom-0 w-1 bg-amber-500 shadow-lg pointer-events-none" style="left: 50%;">
           <div class="w-9 h-9 rounded-full bg-amber-500 text-slate-950 font-extrabold text-xs flex items-center justify-center shadow-xl border-2 border-white -ml-4 top-1/2 -translate-y-1/2 relative">
             &harr;
@@ -216,9 +213,6 @@
           class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10"
         />
       </div>
-      <p class="text-xs text-slate-500 mt-3 text-center">
-        Tip: You can swap these Before &amp; After photos anytime in the <strong>Owner Media Admin</strong> below.
-      </p>
     </div>
   </section>
 
@@ -238,7 +232,6 @@
         </div>
       </div>
 
-      <!-- Gallery Grid -->
       <div id="gallery-grid" class="grid sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
 
       <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -257,7 +250,7 @@
           <span class="text-xs text-slate-400">iPad Friendly</span>
         </div>
         <p class="text-xs text-slate-300 leading-relaxed">
-          1. Pick a photo or video from your iPad (or paste a hosted URL) and choose whether to add it to the <strong>Gallery</strong>, <strong>Before Photo</strong>, or <strong>After Photo</strong>.<br/>
+          1. Pick a photo or video from your iPad (or paste a hosted URL) and choose where it goes.<br/>
           2. Tap <strong>Copy Updated Media Code</strong> and paste it into <code>index.html</code> on GitHub to publish permanently.
         </p>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -285,13 +278,13 @@
     </div>
   </section>
 
-  <!-- Lightbox Modal for Full-Size Image & Video Viewing -->
+  <!-- Lightbox Modal -->
   <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
     <button id="close-lightbox" class="absolute top-5 right-5 text-white text-3xl font-bold hover:text-amber-400">&times;</button>
     <div id="lightbox-content" class="max-w-3xl w-full text-center space-y-3"></div>
   </div>
 
-  <!-- Smart AI Project Scope & Walkthrough Planner (Powered by Cloudflare Worker Proxy + Built-In Fallback) -->
+  <!-- Smart AI Project Scope & Walkthrough Planner -->
   <section id="ai-estimator" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 md:py-20">
     <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-10">
       <div class="flex items-center gap-2 text-amber-600 font-bold text-xs uppercase tracking-wider mb-2">
@@ -351,15 +344,16 @@
           <span>Analyze Project &amp; Prepare Walkthrough</span>
         </button>
 
-        <!-- Result Box -->
-        <div id="ai-output-box" class="hidden mt-6 p-5 rounded-2xl bg-amber-50 border border-amber-200 space-y-3">
+        <!-- Result Box with Automatic Form Sync & Large Bottom CTA -->
+        <div id="ai-output-box" class="hidden mt-6 p-5 sm:p-6 rounded-2xl bg-amber-50 border border-amber-200 space-y-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Walkthrough Preparation Summary</span>
-            <button id="ai-copy-to-form" type="button" class="text-xs font-bold text-amber-700 underline hover:text-amber-900">
-              Send Address, Scope &amp; Media to Estimate Form &darr;
-            </button>
+            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ Auto-filled into booking form below</span>
           </div>
           <div id="ai-output-text" class="text-sm text-slate-800 leading-relaxed whitespace-pre-line"></div>
+          <button id="ai-copy-to-form" type="button" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 px-5 rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2">
+            <span>Final Step: Enter Your Name &amp; Phone to Confirm Walkthrough &darr;</span>
+          </button>
         </div>
       </div>
     </div>
@@ -424,7 +418,6 @@
           <input id="form-address" type="text" name="address" required placeholder="Street Address, Apt/Floor, Brooklyn or Queens, NY + Zip Code" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
 
-        <!-- Built-In Walkthrough Date & Time Window Picker -->
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Preferred Walkthrough Date *</label>
@@ -460,31 +453,54 @@
     </div>
   </section>
 
-  <!-- Smart Interactive Customer Chatbox -->
+  <!-- Interactive Customer Chatbox WITH Built-In Walkthrough Booking Card -->
   <div class="fixed bottom-5 right-5 z-50">
     <button id="chat-toggle-btn" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 py-3.5 rounded-full shadow-2xl flex items-center gap-2 text-sm transition">
-      <span>💬 Chat / Send Photo or Video</span>
+      <span>💬 Chat / Book Walkthrough</span>
     </button>
 
     <div id="chat-window" class="hidden mt-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
       <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
         <div>
           <div class="font-bold text-sm">Kabir Construction Assistant</div>
-          <div class="text-[11px] text-emerald-400">Online • Ask a question or upload media</div>
+          <div class="text-[11px] text-emerald-400">Online • Ask, send media, or book right here</div>
         </div>
         <button id="chat-close-btn" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
       </div>
 
       <div id="chat-messages" class="p-4 h-72 overflow-y-auto space-y-3 text-xs bg-slate-50">
         <div class="bg-white border border-slate-200 p-3 rounded-xl text-slate-800 space-y-2">
-          <p>Hi! Ask about any interior or exterior work, or tap 📷 to upload a photo/video of your project.</p>
+          <p>Hi! Ask about any interior or exterior work, upload a photo/video (📷), or book an in-person walkthrough right inside this chat:</p>
           <div class="flex flex-wrap gap-1.5 pt-1">
-            <button type="button" onclick="quickChat('How do estimates work?')" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-2.5 py-1 rounded-lg font-medium">How do estimates work?</button>
+            <button type="button" onclick="openInChatBooking()" class="bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1.5 rounded-lg font-bold">📅 Book Walkthrough Here</button>
+            <button type="button" onclick="quickChat('How do estimates work?')" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-2.5 py-1 rounded-lg font-medium">How estimates work</button>
             <button type="button" onclick="quickChat('What services do you offer?')" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-2.5 py-1 rounded-lg font-medium">Services list</button>
-            <button type="button" onclick="quickChat('I want to book a walkthrough')" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-2.5 py-1 rounded-lg font-medium">Book walkthrough</button>
           </div>
         </div>
       </div>
+
+      <!-- In-Chat Quick Walkthrough Booking Form (Toggles open right inside chat!) -->
+      <form id="chat-booking-form" class="hidden p-3 bg-amber-50 border-t border-amber-200 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-amber-950">Quick Walkthrough Booking</span>
+          <button type="button" onclick="closeInChatBooking()" class="text-slate-500 hover:text-slate-800 font-bold">Close &times;</button>
+        </div>
+        <input id="cb-name" type="text" required placeholder="Your Name *" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 bg-white" />
+        <input id="cb-phone" type="tel" required placeholder="Phone Number *" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 bg-white" />
+        <input id="cb-address" type="text" required placeholder="Specific Street Address *" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 bg-white" />
+        <div class="grid grid-cols-2 gap-1.5">
+          <input id="cb-date" type="date" required class="w-full rounded-lg border border-slate-300 px-2 py-1.5 bg-white" />
+          <select id="cb-window" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 bg-white">
+            <option>Morning (8:30–11:30)</option>
+            <option>Midday (11:30–2:30)</option>
+            <option>Afternoon (2:30–5:30)</option>
+            <option>Saturday Walkthrough</option>
+          </select>
+        </div>
+        <button type="submit" id="cb-submit-btn" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2 rounded-lg shadow">
+          Send Walkthrough Request Now
+        </button>
+      </form>
 
       <div id="chat-photo-preview-bar" class="hidden px-3 py-1.5 bg-amber-50 border-t border-amber-200 flex items-center justify-between text-xs text-amber-900">
         <span id="chat-photo-name" class="truncate max-w-[200px]"></span>
@@ -512,17 +528,17 @@
 
   <script>
     // =========================================================================
-    // CONFIGURATION (Safe for public GitHub — No secret API keys in code!)
+    // CONFIGURATION (Safe for public GitHub — Paste your 4 values below)
     // =========================================================================
     const WEB3FORMS_ACCESS_KEY = "fbbbde80-95e8-4c75-9016-883140eabeeb";
-    // Paste your Cloudflare Worker URL here (e.g., "https://kabir-ai-proxy.yourname.workers.dev")
-    // Leave blank to use the built-in smart trade assistant with zero external calls
     const CLOUDFLARE_WORKER_URL = "https://kabir-ai-proxy.kabir-builds.workers.dev/";
     const CLOUDINARY_CLOUD_NAME = "ly8pmgkd";
     const CLOUDINARY_UPLOAD_PRESET = "kabir_uploads";
 
+    const todayStr = new Date().toISOString().split('T')[0];
     document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('form-date').min = new Date().toISOString().split('T')[0];
+    document.getElementById('form-date').min = todayStr;
+    document.getElementById('cb-date').min = todayStr;
 
     document.getElementById('reveal-phone').addEventListener('click', function () {
       this.classList.add('hidden');
@@ -711,7 +727,7 @@
     });
 
     // =========================================================================
-    // 3. SMART WALKTHROUGH PLANNER (CLOUDFLARE WORKER AI + BUILT-IN FALLBACK)
+    // 3. SMART WALKTHROUGH PLANNER (AUTO-SYNCS TO BOTTOM FORM)
     // =========================================================================
     const TRADE_ADVICE = {
       "Brickwork / Stoop Repair": "Checks brick bond integrity, step tread stability, mortar depth, and water runoff pitch.",
@@ -741,6 +757,24 @@
 
     let uploadedMediaLinks = [];
 
+    function syncPlannerToForm() {
+      const cat = document.getElementById('ai-category').value;
+      const addr = document.getElementById('ai-address').value.trim();
+      const det = document.getElementById('ai-details').value.trim();
+      const summaryText = document.getElementById('ai-output-text').textContent;
+
+      if (addr) {
+        document.getElementById('form-address').value = addr;
+        document.getElementById('cb-address').value = addr;
+      }
+      const mediaNote = uploadedMediaLinks.length ? `\n\nAttached Photos/Videos:\n${uploadedMediaLinks.join('\n')}` : '';
+      document.getElementById('form-message').value =
+        `Service Needed: ${cat}\nProject Notes: ${det}\n\n--- Walkthrough Summary ---\n${summaryText}${mediaNote}`;
+      if (uploadedMediaLinks.length) {
+        document.getElementById('form-photo-status').textContent = `✓ ${uploadedMediaLinks.length} photo/video file(s) attached`;
+      }
+    }
+
     document.getElementById('ai-photos').addEventListener('change', async (e) => {
       const previewContainer = document.getElementById('ai-photo-previews');
       previewContainer.innerHTML = '';
@@ -756,6 +790,7 @@
         const hosted = await uploadMediaToCloud(file);
         uploadedMediaLinks.push(hosted.startsWith('http') ? hosted : `[Attached file: ${file.name}]`);
       }
+      syncPlannerToForm();
     });
 
     const aiBtn = document.getElementById('ai-generate-btn');
@@ -778,6 +813,7 @@
       aiBox.classList.remove('hidden');
       aiText.textContent = 'Preparing walkthrough checklist...';
 
+      let gotAi = false;
       if (CLOUDFLARE_WORKER_URL) {
         try {
           const parts = [{
@@ -796,48 +832,56 @@
           const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
           if (reply) {
             aiText.textContent = reply.trim();
-            aiBtn.disabled = false;
-            aiBtn.textContent = 'Analyze Project & Prepare Walkthrough';
-            return;
+            gotAi = true;
           }
         } catch (err) {}
       }
 
-      const checkNote = TRADE_ADVICE[category] || "Kabir will inspect the full work area, take measurements, and review material options on-site.";
-      aiText.textContent =
-        `• Trade Selected: ${category}\n` +
-        `• Property Address: ${address || "Please add your street address below for an in-person walkthrough"}\n` +
-        `• What Kabir Checks In Person: ${checkNote}\n` +
-        `• Media Attached: ${firstFile ? "File ready to send with your walkthrough request." : "None yet — you can attach photos/videos below or text them directly."}`;
+      if (!gotAi) {
+        const checkNote = TRADE_ADVICE[category] || "Kabir will inspect the full work area, take measurements, and review material options on-site.";
+        aiText.textContent =
+          `• Trade Selected: ${category}\n` +
+          `• Property Address: ${address || "Add your street address in the form below for an in-person walkthrough"}\n` +
+          `• What Kabir Checks In Person: ${checkNote}\n` +
+          `• Media Attached: ${firstFile ? "File ready and automatically attached to your walkthrough request." : "None yet — you can attach photos/videos below or text them directly."}`;
+      }
 
+      syncPlannerToForm();
       aiBtn.disabled = false;
       aiBtn.textContent = 'Analyze Project & Prepare Walkthrough';
     });
 
     document.getElementById('ai-copy-to-form').addEventListener('click', () => {
-      const cat = document.getElementById('ai-category').value;
-      const addr = document.getElementById('ai-address').value.trim();
-      const det = document.getElementById('ai-details').value.trim();
-      if (addr) document.getElementById('form-address').value = addr;
-      const mediaNote = uploadedMediaLinks.length ? `\n\nAttached Photos/Videos:\n${uploadedMediaLinks.join('\n')}` : '';
-      document.getElementById('form-message').value = `Service Needed: ${cat}\nProject Notes: ${det}\n\n--- Walkthrough Summary ---\n${aiText.textContent}${mediaNote}`;
-      if (uploadedMediaLinks.length) {
-        document.getElementById('form-photo-status').textContent = `✓ ${uploadedMediaLinks.length} photo/video file(s) attached`;
-      }
+      syncPlannerToForm();
       document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('form-name').focus(), 500);
     });
 
     // =========================================================================
-    // 4. INTERACTIVE CUSTOMER CHATBOX (WORKER AI + RULE-BASED FALLBACK)
+    // 4. INTERACTIVE CUSTOMER CHATBOX + IN-CHAT WALKTHROUGH BOOKING
     // =========================================================================
     const chatWindow = document.getElementById('chat-window');
     const chatMessages = document.getElementById('chat-messages');
     const chatFileInput = document.getElementById('chat-file-input');
+    const chatBookingForm = document.getElementById('chat-booking-form');
     let pendingChatFile = null;
     let chatTranscript = [];
 
     document.getElementById('chat-toggle-btn').addEventListener('click', () => chatWindow.classList.toggle('hidden'));
     document.getElementById('chat-close-btn').addEventListener('click', () => chatWindow.classList.add('hidden'));
+
+    window.openInChatBooking = function () {
+      chatBookingForm.classList.remove('hidden');
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    };
+    window.closeInChatBooking = function () {
+      chatBookingForm.classList.add('hidden');
+    };
+    window.jumpToBottomForm = function () {
+      chatWindow.classList.add('hidden');
+      document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('form-name').focus(), 500);
+    };
 
     chatFileInput.addEventListener('change', (e) => {
       pendingChatFile = e.target.files[0] || null;
@@ -853,7 +897,7 @@
       document.getElementById('chat-photo-preview-bar').classList.add('hidden');
     });
 
-    function appendChatBubble(text, isUser, mediaUrl = null, isVideo = false) {
+    function appendChatBubble(text, isUser, mediaUrl = null, isVideo = false, showActionButtons = false) {
       const div = document.createElement('div');
       div.className = isUser
         ? "bg-amber-600 text-white p-3 rounded-xl ml-8"
@@ -866,6 +910,17 @@
       const p = document.createElement('p');
       p.textContent = text;
       div.appendChild(p);
+
+      if (!isUser && showActionButtons) {
+        const btnRow = document.createElement('div');
+        btnRow.className = "flex flex-wrap gap-1.5 pt-1";
+        btnRow.innerHTML = `
+          <button type="button" onclick="openInChatBooking()" class="bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1.5 rounded-lg font-bold">📅 Book Right Here</button>
+          <button type="button" onclick="jumpToBottomForm()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-2.5 py-1.5 rounded-lg font-semibold">Go to Page Form &darr;</button>
+        `;
+        div.appendChild(btnRow);
+      }
+
       chatMessages.appendChild(div);
       chatMessages.scrollTop = chatMessages.scrollHeight;
     }
@@ -873,18 +928,19 @@
     function getSmartChatReply(rawMsg, hasMedia) {
       const m = rawMsg.toLowerCase();
       if (hasMedia) {
-        return "Got your file! Since Kabir checks every job in person before giving an estimate, pick a date and enter your street address in the Walkthrough form below so he can visit.";
+        return "Got your file! Since Kabir checks every job in person before quoting, tap 'Book Right Here' to enter your address & phone number, or jump to the main form at the bottom of the page.";
       }
       if (m.includes("price") || m.includes("cost") || m.includes("estimate") || m.includes("quote") || m.includes("how much")) {
-        return "Kabir gives free in-person estimates so you get an accurate price based on exact measurements and materials. Pick a walkthrough date and share your street address in the form below!";
+        return "Kabir gives free in-person estimates so you get an accurate price based on exact measurements. Tap 'Book Right Here' to schedule a walkthrough!";
       }
       if (m.includes("service") || m.includes("do you do") || m.includes("offer")) {
         return "We handle Interior (Painting, Plastering, Taping, Tiling, Plumbing, Kitchen, Bathroom & Basement Renovations) and Exterior (Brickwork, Pointing, Masonry, Stucco, Sidewalks/Driveways, Waterproofing, Roofing & Steam Cleaning).";
       }
       if (m.includes("walkthrough") || m.includes("book") || m.includes("schedule") || m.includes("address")) {
-        return "We'd be glad to look at it in person! Choose a preferred date and enter your street address in the Walkthrough form below.";
+        openInChatBooking();
+        return "Fill out the quick booking card below with your name, phone, and street address so Kabir can schedule your visit!";
       }
-      return "Thanks for reaching out! Kabir prefers to look at jobs in person so he can give you an accurate update. Enter your street address and pick a walkthrough date in the form below (or upload a photo/video here) and he'll follow up today.";
+      return "Thanks for reaching out! Kabir inspects jobs in person before giving updates. Tap 'Book Right Here' to schedule a visit right in this chat, or jump to the main form at the bottom of the page.";
     }
 
     window.quickChat = function (text) {
@@ -919,7 +975,7 @@
       if (CLOUDFLARE_WORKER_URL) {
         try {
           const parts = [{
-            text: `You are Kabir Construction's friendly NYC website assistant (Brooklyn & Queens, 20+ years experience). Kabir always visits jobs in person before giving estimates. Answer concisely in 2-3 sentences and remind them to enter their street address and pick a date in the Walkthrough form below. Customer wrote: "${msg}"`
+            text: `You are Kabir Construction's friendly NYC website assistant (Brooklyn & Queens, 20+ years experience). Kabir always visits jobs in person before giving estimates. Answer concisely in 2 sentences and invite them to tap "Book Right Here" inside the chat to enter their street address and phone number. Customer wrote: "${msg}"`
           }];
           if (fileToSend && fileToSend.type.startsWith('image/')) {
             const b64 = await fileToBase64(fileToSend);
@@ -936,7 +992,7 @@
       }
 
       if (!reply) reply = getSmartChatReply(msg, Boolean(fileToSend));
-      appendChatBubble(reply.trim(), false);
+      appendChatBubble(reply.trim(), false, null, false, true);
 
       const formMsg = document.getElementById('form-message');
       formMsg.value = `--- From Website Chat ---\n${chatTranscript.join('\n')}` + (uploadedMediaLinks.length ? `\n\nAttached Media:\n${uploadedMediaLinks.join('\n')}` : '');
@@ -945,8 +1001,47 @@
       }
     });
 
+    // Submit In-Chat Quick Walkthrough Booking Directly to Web3Forms
+    chatBookingForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('cb-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+
+      const payload = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: "New Chat Walkthrough Booking - kabir-construction.com",
+        name: document.getElementById('cb-name').value,
+        phone: document.getElementById('cb-phone').value,
+        street_address: document.getElementById('cb-address').value,
+        preferred_date: document.getElementById('cb-date').value,
+        preferred_window: document.getElementById('cb-window').value,
+        message: (chatTranscript.length ? `Chat Notes:\n${chatTranscript.join('\n')}` : "Booked via Website Chat") +
+                 (uploadedMediaLinks.length ? `\n\nAttached Media:\n${uploadedMediaLinks.join('\n')}` : "")
+      };
+
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      btn.disabled = false;
+      btn.textContent = 'Send Walkthrough Request Now';
+
+      if (json.success) {
+        closeInChatBooking();
+        chatBookingForm.reset();
+        uploadedMediaLinks = [];
+        chatTranscript = [];
+        appendChatBubble("✓ Walkthrough request sent! Kabir has your address and will call you to confirm.", false);
+      } else {
+        appendChatBubble("Could not send right now—please tap 'Go to Page Form ↓' or call/text (347) 400-0909.", false);
+      }
+    });
+
     // =========================================================================
-    // 5. WALKTHROUGH FORM SUBMISSION
+    // 5. MAIN BOTTOM WALKTHROUGH FORM SUBMISSION
     // =========================================================================
     document.getElementById('estimate-form').addEventListener('submit', async (e) => {
       e.preventDefault();
