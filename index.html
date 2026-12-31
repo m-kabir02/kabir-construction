@@ -7,7 +7,45 @@
   <meta name="description" content="20+ years NYC general contractor in Brooklyn & Queens. Interior painting, plastering, taping, tiling, plumbing, kitchen, bathroom & basement renovations. Exterior waterproofing, roofing, steam cleaning, masonry, pointing, brickwork, stucco, sidewalks & driveways. Free in-person estimates." />
   <meta name="keywords" content="general contractor Brooklyn NY, brick pointing NYC, stoop repair Brooklyn, stucco contractor Queens, sidewalk repair NYC, basement renovation Brooklyn, kitchen bathroom remodeling Queens, steam cleaning masonry NYC, waterproofing contractor Brooklyn" />
   <link rel="canonical" href="https://kabir-construction.com/" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GeneralContractor",
+    "name": "Kabir Construction",
+    "url": "https://kabir-construction.com/",
+    "telephone": "+1-347-400-0909",
+    "image": "https://lh3.googleusercontent.com/p/AF1QipN2gsLwR39Remc1aJwAy65Qgy4e5reZwDbhlbEB",
+    "description": "General Contractor in Brooklyn & Queens, NY with 20+ years experience. Interior painting, plastering, taping, tiling, plumbing, kitchen, bathroom & basement renovations. Exterior waterproofing, roofing, steam cleaning, masonry, pointing, brickwork, stucco, sidewalks & driveways.",
+    "areaServed": [
+      {
+        "@type": "Borough",
+        "name": "Brooklyn"
+      },
+      {
+        "@type": "Borough",
+        "name": "Queens"
+      }
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "08:00",
+        "closes": "18:00"
+      }
+    ],
+    "sameAs": [
+      "https://maps.google.com/maps?cid=5718556002024094940"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -345,17 +383,20 @@
         </button>
 
         <!-- Result Box with Automatic Form Sync & Large Bottom CTA -->
+                <!-- Result Box -->
         <div id="ai-output-box" class="hidden mt-6 p-5 sm:p-6 rounded-2xl bg-amber-50 border border-amber-200 space-y-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Walkthrough Preparation Summary</span>
-            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ Auto-filled into booking form below</span>
+            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ Ready to send</span>
           </div>
           <div id="ai-output-text" class="text-sm text-slate-800 leading-relaxed whitespace-pre-line"></div>
-          <button id="ai-copy-to-form" type="button" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 px-5 rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2">
-            <span>Final Step: Enter Your Name &amp; Phone to Confirm Walkthrough &darr;</span>
-          </button>
+          <div class="pt-2 border-t border-amber-200/80">
+            <button id="ai-copy-to-form" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm px-5 py-3 rounded-xl shadow transition">
+              <span>Click here &rarr;</span>
+              <span class="underline">Send Address, Scope &amp; Media to Estimate Form &darr;</span>
+            </button>
+          </div>
         </div>
-      </div>
     </div>
   </section>
 
