@@ -518,9 +518,8 @@
     // Paste your Cloudflare Worker URL here (e.g., "https://kabir-ai-proxy.yourname.workers.dev")
     // Leave blank to use the built-in smart trade assistant with zero external calls
     const CLOUDFLARE_WORKER_URL = "https://kabir-ai-proxy.kabir-builds.workers.dev/";
-    // Optional FREE Cloudinary Unsigned Upload (https://cloudinary.com) for customer photos/videos
-    const CLOUDINARY_CLOUD_NAME = "";
-    const CLOUDINARY_UPLOAD_PRESET = "";
+    const CLOUDINARY_CLOUD_NAME = "ly8pmgkd";
+    const CLOUDINARY_UPLOAD_PRESET = "kabir_uploads";
 
     document.getElementById('year').textContent = new Date().getFullYear();
     document.getElementById('form-date').min = new Date().toISOString().split('T')[0];
