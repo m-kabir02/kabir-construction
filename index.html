@@ -7,6 +7,9 @@
   <meta name="description" content="20+ years NYC general contractor in Brooklyn & Queens. Interior painting, plastering, taping, tiling, plumbing, kitchen, bathroom & basement renovations. Exterior waterproofing, roofing, steam cleaning, masonry, pointing, brickwork, stucco, sidewalks & driveways. Free in-person estimates." />
   <meta name="keywords" content="general contractor Brooklyn NY, brick pointing NYC, stoop repair Brooklyn, stucco contractor Queens, sidewalk repair NYC, basement renovation Brooklyn, kitchen bathroom remodeling Queens, steam cleaning masonry NYC, waterproofing contractor Brooklyn" />
   <link rel="canonical" href="https://kabir-construction.com/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d97706'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='30' fill='%23ffffff'%3EKC%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23d97706'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='82' fill='%23ffffff'%3EKC%3C/text%3E%3C/svg%3E" />
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -586,7 +589,11 @@
     // =========================================================================
     // ONE-CLICK SAVE CONTACT CARD (.vcf vCard for iPhone & Android)
     // =========================================================================
-    window.downloadVCard = function () {
+        window.downloadVCard = function () {
+      if (CLOUDFLARE_WORKER_URL) {
+        window.location.href = `${CLOUDFLARE_WORKER_URL.replace(/\/$/, '')}/contact.vcf`;
+        return;
+      }
       const vcard = [
         "BEGIN:VCARD",
         "VERSION:3.0",
@@ -597,13 +604,16 @@
         "TEL;TYPE=WORK,VOICE:+13474000909",
         "URL:https://kabir-construction.com",
         "ADR;TYPE=WORK:;;Brooklyn & Queens;New York;NY;;USA",
-        "NOTE:20+ Years NYC General Contractor - Brickwork, Pointing, Stucco, Sidewalks, Waterproofing, Roofing, Kitchen, Bathroom & Basement Renovations.",
         "END:VCARD"
-      ].join("\n");
-
-      const dataUri = "data:text/vcard;charset=utf-8," + encodeURIComponent(vcard);
-      window.location.href = dataUri;
+      ].join("\r\n");
+      const a = document.createElement("a");
+      a.href = "data:text/x-vcard;charset=utf-8," + encodeURIComponent(vcard);
+      a.download = "Kabir_Construction.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
     };
+
 
     // =========================================================================
     // 1. BEFORE & AFTER SLIDER LOGIC (Single clean declaration!)
